@@ -1,55 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-white">
-      {/* Header */}
-      <header className="bg-white shadow-sm sticky top-0 z-50">
-        <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between h-16">
-            {/* Logo */}
-            <div className="flex items-center">
-              <Image
-                src="/icecream.png"
-                alt="Logo"
-                width={120}
-                height={40}
-                className="h-10 w-auto"
-              />
-            </div>
-
-            {/* Navigation */}
-            <nav className="hidden md:flex space-x-8">
-              <Link href="#" className="text-gray-700 hover:text-pink-500 font-medium">
-                이달의맛
-              </Link>
-              <Link href="#" className="text-gray-700 hover:text-pink-500 font-medium">
-                MENU
-              </Link>
-              <Link href="#" className="text-gray-700 hover:text-pink-500 font-medium">
-                EVENT
-              </Link>
-              <Link href="#" className="text-gray-700 hover:text-pink-500 font-medium">
-                STORE
-              </Link>
-              <Link href="#" className="text-gray-700 hover:text-pink-500 font-medium">
-                ABOUT
-              </Link>
-              <Link href="#" className="text-gray-700 hover:text-pink-500 font-medium">
-                배달주문
-              </Link>
-            </nav>
-
-            {/* Search Icon */}
-            <button className="text-gray-700 hover:text-pink-500">
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </header>
+      <Header />
 
       {/* Hero Section */}
       <section className="bg-pink-400 py-12 md:py-20">
@@ -126,9 +83,11 @@ export default function Home() {
                 </div>
                 <h4 className="font-bold text-sm mb-2 whitespace-pre-line">{item.name}</h4>
                 <p className="text-xs text-gray-600 mb-4">{item.desc}</p>
-                <button className="bg-pink-400 text-white px-6 py-2 rounded-full text-sm hover:bg-pink-500">
-                  더보기
-                </button>
+                <Link href="/menu">
+                  <button className="bg-pink-400 text-white px-6 py-2 rounded-full text-sm hover:bg-pink-500">
+                    더보기
+                  </button>
+                </Link>
               </div>
             ))}
           </div>
@@ -157,9 +116,11 @@ export default function Home() {
                 </div>
                 <h4 className="font-bold text-base mb-2">{item.name}</h4>
                 <p className="text-sm text-gray-600 mb-4">{item.desc}</p>
-                <button className="bg-pink-400 text-white px-6 py-2 rounded-full text-sm hover:bg-pink-500">
-                  더보기
-                </button>
+                <Link href="/monthly-flavor">
+                  <button className="bg-pink-400 text-white px-6 py-2 rounded-full text-sm hover:bg-pink-500">
+                    더보기
+                  </button>
+                </Link>
               </div>
             ))}
           </div>
@@ -234,18 +195,20 @@ export default function Home() {
               <h4 className="text-xl font-bold mb-4">
                 내주변 가장 가까운 배스킨라빈스 매장을 찾아보세요!
               </h4>
-              <button className="bg-white text-gray-800 px-8 py-3 rounded-full font-bold hover:bg-gray-100">
-                🔍 매장 찾기
-              </button>
+              <Link href="/store">
+                <button className="bg-white text-gray-800 px-8 py-3 rounded-full font-bold hover:bg-gray-100">
+                  🔍 매장 찾기
+                </button>
+              </Link>
             </div>
-            <div className="bg-pink-50 rounded-lg p-8 flex items-center justify-center">
+            <Link href="/delivery" className="bg-pink-50 rounded-lg p-8 flex items-center justify-center hover:bg-pink-100 transition-colors">
               <div className="text-center">
                 <div className="text-6xl mb-4">🛵</div>
                 <h4 className="text-xl font-bold mb-2">배스킨라빈스</h4>
                 <p className="text-gray-700 mb-2">모바일에서 주문 후 매장에서 픽업</p>
                 <p className="text-sm text-gray-600">픽업 시간: 10:00-21:00</p>
               </div>
-            </div>
+            </Link>
           </div>
         </div>
       </section>
@@ -261,7 +224,7 @@ export default function Home() {
               { img: "/Group 66.png", title: "선물하기", color: "bg-green-900" },
               { img: "/Group 67.png", title: "이벤트", color: "bg-teal-700" },
             ].map((item, index) => (
-              <div key={index} className={`${item.color} rounded-lg overflow-hidden`}>
+              <Link href="/event" key={index} className={`${item.color} rounded-lg overflow-hidden hover:opacity-90 transition-opacity`}>
                 <div className="aspect-square relative">
                   <Image
                     src={item.img}
@@ -271,28 +234,13 @@ export default function Home() {
                     className="w-full h-full object-cover"
                   />
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-gray-100 py-8">
-        <div className="container mx-auto px-4">
-          <div className="text-center text-sm text-gray-600">
-            <div className="flex justify-center space-x-4 mb-4">
-              <Link href="#" className="hover:text-pink-500">이용약관</Link>
-              <Link href="#" className="hover:text-pink-500">개인정보처리방침</Link>
-              <Link href="#" className="hover:text-pink-500">영상정보처리기기</Link>
-              <Link href="#" className="hover:text-pink-500">법적고지</Link>
-              <Link href="#" className="hover:text-pink-500">사이트맵</Link>
-              <Link href="#" className="hover:text-pink-500">고객센터</Link>
-            </div>
-            <p className="text-gray-500">© 2024 Baskin Robbins. All Rights Reserved.</p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
