@@ -10,9 +10,9 @@ export default function Delivery() {
 
   const popularItems = [
     { img: "/icecream.png", name: "아이스 고디바 초콜릿", price: "3,800원" },
-    { img: "/section04-2 1.png", name: "고디바 다크 초콜릿", price: "3,500원" },
-    { img: "/section07-5.png", name: "볼 스노우먼 케이크", price: "28,000원" },
-    { img: "/section08-1.png", name: "딸기 밀크쉐이크", price: "5,500원" },
+    { img: "/Group 64.png", name: "고디바 다크 크런치", price: "3,500원" },
+    { img: "/section04-2 1.png", name: "빙글 스윙트리 케이크", price: "28,000원" },
+    { img: "/section07-2.png", name: "딸기 밀크쉐이크", price: "5,500원" },
   ];
 
   return (
@@ -31,7 +31,7 @@ export default function Delivery() {
                   : "bg-white text-gray-700 hover:bg-pink-50"
               }`}
             >
-              🛵 배달 주문
+              배달 주문
             </button>
             <button
               onClick={() => setOrderType("pickup")}
@@ -41,7 +41,7 @@ export default function Delivery() {
                   : "bg-white text-gray-700 hover:bg-pink-50"
               }`}
             >
-              🏪 픽업 주문
+              픽업 주문
             </button>
           </div>
         </div>
@@ -164,7 +164,7 @@ export default function Delivery() {
       {/* App Download */}
       <section className="py-16 bg-pink-400">
         <div className="container mx-auto px-4 text-center">
-          <h3 className="text-2xl font-bold text-white mb-4">📱 해피오더 앱으로 더 편리하게!</h3>
+          <h3 className="text-2xl font-bold text-white mb-4">해피오더 앱으로 더 편리하게!</h3>
           <p className="text-white mb-8">앱에서 주문하면 적립 혜택이 2배!</p>
           <div className="flex justify-center gap-4">
             <button className="bg-black text-white px-8 py-4 rounded-xl font-bold hover:bg-gray-800 transition-colors flex items-center gap-2">

@@ -49,15 +49,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Baskin Robbins Logo Banner */}
-      <section className="bg-pink-400 py-12">
-        <div className="container mx-auto px-4">
-          <div className="text-center">
-            <h2 className="text-5xl md:text-7xl font-bold text-white" style={{fontFamily: 'Arial Black, sans-serif'}}>
-              baskin<span className="text-blue-600">BR</span>robbins
-            </h2>
-          </div>
-        </div>
+      {/* Sweet Spoon Logo Banner */}
+      <section className="relative w-full">
+        <Image
+          src="/Gemini_Generated_Image_13e1u813e1u813e1.png"
+          alt="Sweet Spoon"
+          width={1920}
+          height={200}
+          className="w-full h-[120px] object-contain bg-pink-400"
+        />
       </section>
 
       {/* New Baskinrobbins */}
@@ -66,28 +66,30 @@ export default function Home() {
           <h3 className="text-2xl font-bold text-center mb-8">New Baskinrobbins</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { img: "/section04-2 1.png", name: "고디바\n다크 초콜릿", desc: "프리미엄 초콜릿" },
-              { img: "/section04-3 1.png", name: "고디바\n화이트 카라멜", desc: "스위트한맛" },
-              { img: "/section04-4 1.png", name: "듀 솔티 밤시카토", desc: "바삭한 캐러멜" },
-              { img: "/section05-1 1.png", name: "고디바 아몬드\n화이트 초콜릿", desc: "프리미엄 화이트 초콜릿" },
+              { img: "/Group 64.png", name: "고디바\n다크 크런치", desc: "진한 초콜릿의 바삭함" },
+              { img: "/Group 65.png", name: "고디바\n바닐라 카라멜", desc: "달콤한 카라멜" },
+              { img: "/Group 66.png", name: "딥초콜릿\n블라스트", desc: "진한 초콜릿 음료" },
+              { img: "/Group 67.png", name: "고디바 아이스\n마카롱 초콜릿", desc: "고급 마카롱" },
             ].map((item, index) => (
-              <div key={index} className="text-center">
-                <div className="bg-amber-100 rounded-lg p-6 mb-4">
+              <div key={index} className="text-center relative">
+                <div className="rounded-lg p-4">
                   <Image
                     src={item.img}
                     alt={item.name}
-                    width={200}
-                    height={200}
-                    className="w-full h-48 object-contain"
+                    width={300}
+                    height={300}
+                    className="w-full h-64 object-contain"
                   />
                 </div>
-                <h4 className="font-bold text-sm mb-2 whitespace-pre-line">{item.name}</h4>
-                <p className="text-xs text-gray-600 mb-4">{item.desc}</p>
-                <Link href="/menu">
-                  <button className="bg-pink-400 text-white px-6 py-2 rounded-full text-sm hover:bg-pink-500">
-                    더보기
-                  </button>
-                </Link>
+                <div className="bg-[#FADADD] rounded-lg p-4 -mt-8 mx-2 relative z-10">
+                  <h4 className="font-bold text-sm mb-2 whitespace-pre-line text-gray-800">{item.name}</h4>
+                  <p className="text-xs text-gray-600 mb-4">{item.desc}</p>
+                  <Link href="/menu">
+                    <button className="bg-pink-400 text-white px-6 py-2 rounded-full text-sm hover:bg-pink-500">
+                      더보기
+                    </button>
+                  </Link>
+                </div>
               </div>
             ))}
           </div>
@@ -100,11 +102,11 @@ export default function Home() {
           <h3 className="text-2xl font-bold text-center mb-8">Monthly Best Icecream</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { img: "/section05-3 1.png", name: "엄마는 외계인", desc: "블루베리와 바닐라의 조화" },
-              { img: "/section06-1.png", name: "블루 스카이 레몬트", desc: "상큼한 레몬 아이스크림" },
-              { img: "/section06-2.png", name: "바람과 함께 사라지다", desc: "딸기와 크림치즈" },
+              { img: "/icecream.png", name: "엄마는 외계인", desc: "블루베리와 바닐라의 조화" },
+              { img: "/Group 69.png", name: "팝핑 스타 라이즈", desc: "톡톡 튀는 팝핑캔디" },
+              { img: "/Group 68.png", name: "바람과 함께 사라지다", desc: "딸기와 크림치즈" },
             ].map((item, index) => (
-              <div key={index} className="text-center bg-white rounded-lg p-6">
+              <div key={index} className="text-center bg-[#FADADD] rounded-lg p-6">
                 <div className="mb-4">
                   <Image
                     src={item.img}
@@ -133,11 +135,11 @@ export default function Home() {
           <h3 className="text-2xl font-bold text-center mb-8">Best Icecream Cake</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { img: "/section07-2.png", name: "고디바 초콜릿 초콜릿 케이크", desc: "진한 초콜릿의 풍미" },
-              { img: "/section07-5.png", name: "볼 스노우먼", desc: "겨울 특별 케이크" },
-              { img: "/section07-6.png", name: "행복 드럼 케이크", desc: "축하를 위한 특별한 케이크" },
+              { img: "/section04-4 1.png", name: "고디바 초콜릿 초콜릿 케이크", desc: "진한 초콜릿의 풍미" },
+              { img: "/section04-2 1.png", name: "빙글 스윙트리", desc: "겨울 특별 케이크" },
+              { img: "/section04-3 1.png", name: "팡팡 스윗 드럼", desc: "축하를 위한 특별한 케이크" },
             ].map((item, index) => (
-              <div key={index} className="text-center bg-gray-50 rounded-lg p-6">
+              <div key={index} className="text-center bg-[#FADADD] rounded-lg p-6">
                 <div className="mb-4">
                   <Image
                     src={item.img}
@@ -161,14 +163,14 @@ export default function Home() {
           <h3 className="text-2xl font-bold text-center mb-8">Beverage</h3>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
             {[
-              { img: "/section08-1.png", name: "딸기", subtitle: "딸기 밀크쉐이크" },
-              { img: "/section08-2.png", name: "초코", subtitle: "초코 밀크쉐이크" },
-              { img: "/section08-3.png", name: "초코", subtitle: "초코 밀크쉐이크" },
-              { img: "/section08-4.png", name: "딸기 딜라이트블라스트", subtitle: "" },
-              { img: "/section08-2.png", name: "오레오 쉐이크", subtitle: "" },
-              { img: "/section08-3.png", name: "초코 칩 쉐이크", subtitle: "" },
+              { img: "/section07-2.png", name: "딸기", subtitle: "딸기 밀크쉐이크" },
+              { img: "/section05-1 1.png", name: "초코", subtitle: "초코 밀크쉐이크" },
+              { img: "/section07-6.png", name: "초코", subtitle: "초코 밀크쉐이크" },
+              { img: "/section05-3 1.png", name: "딸기 연유라떼 블라스트", subtitle: "" },
+              { img: "/section07-5 1.png", name: "오레오 쉐이크", subtitle: "" },
+              { img: "/section07-5.png", name: "오레오 초코 블라스트", subtitle: "" },
             ].map((item, index) => (
-              <div key={index} className="text-center bg-white rounded-lg p-6">
+              <div key={index} className="text-center bg-[#FADADD] rounded-lg p-6">
                 <div className="mb-4">
                   <Image
                     src={item.img}
@@ -191,23 +193,23 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <h3 className="text-2xl font-bold text-center mb-8">Happy order & Delivery</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-gradient-to-r from-gray-300 to-gray-200 rounded-lg p-8 text-center">
-              <h4 className="text-xl font-bold mb-4">
-                내주변 가장 가까운 배스킨라빈스 매장을 찾아보세요!
-              </h4>
-              <Link href="/store">
-                <button className="bg-white text-gray-800 px-8 py-3 rounded-full font-bold hover:bg-gray-100">
-                  🔍 매장 찾기
-                </button>
-              </Link>
-            </div>
-            <Link href="/delivery" className="bg-pink-50 rounded-lg p-8 flex items-center justify-center hover:bg-pink-100 transition-colors">
-              <div className="text-center">
-                <div className="text-6xl mb-4">🛵</div>
-                <h4 className="text-xl font-bold mb-2">배스킨라빈스</h4>
-                <p className="text-gray-700 mb-2">모바일에서 주문 후 매장에서 픽업</p>
-                <p className="text-sm text-gray-600">픽업 시간: 10:00-21:00</p>
-              </div>
+            <Link href="/store" className="block rounded-lg overflow-hidden hover:opacity-90 transition-opacity">
+              <Image
+                src="/section06-1.png"
+                alt="매장 찾기"
+                width={600}
+                height={300}
+                className="w-full h-auto object-cover"
+              />
+            </Link>
+            <Link href="/delivery" className="block rounded-lg overflow-hidden hover:opacity-90 transition-opacity">
+              <Image
+                src="/section06-2.png"
+                alt="배달 서비스"
+                width={600}
+                height={300}
+                className="w-full h-auto object-cover"
+              />
             </Link>
           </div>
         </div>
@@ -219,21 +221,19 @@ export default function Home() {
           <h3 className="text-2xl font-bold text-center mb-8">BR Event</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { img: "/Group 64.png", title: "이달의 맛", color: "bg-amber-800" },
-              { img: "/Group 65.png", title: "사전예약", color: "bg-pink-500" },
-              { img: "/Group 66.png", title: "선물하기", color: "bg-green-900" },
-              { img: "/Group 67.png", title: "이벤트", color: "bg-teal-700" },
+              { img: "/section08-1.png", title: "이달의 맛" },
+              { img: "/section08-2.png", title: "사전예약" },
+              { img: "/section08-3.png", title: "선물하기" },
+              { img: "/section08-4.png", title: "이벤트" },
             ].map((item, index) => (
-              <Link href="/event" key={index} className={`${item.color} rounded-lg overflow-hidden hover:opacity-90 transition-opacity`}>
-                <div className="aspect-square relative">
-                  <Image
-                    src={item.img}
-                    alt={item.title}
-                    width={300}
-                    height={300}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+              <Link href="/event" key={index} className="rounded-lg overflow-hidden hover:opacity-90 transition-opacity">
+                <Image
+                  src={item.img}
+                  alt={item.title}
+                  width={300}
+                  height={400}
+                  className="w-full h-auto object-cover"
+                />
               </Link>
             ))}
           </div>

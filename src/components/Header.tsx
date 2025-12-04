@@ -11,7 +11,7 @@ export default function Header() {
     { href: "/monthly-flavor", label: "이달의맛" },
     { href: "/menu", label: "MENU" },
     { href: "/event", label: "EVENT" },
-    { href: "/store", label: "STORE" },
+    { href: "/store", label: "LOCATION" },
     { href: "/about", label: "ABOUT" },
     { href: "/delivery", label: "배달주문" },
   ];
@@ -23,11 +23,11 @@ export default function Header() {
           {/* Logo */}
           <Link href="/" className="flex items-center">
             <Image
-              src="/icecream.png"
-              alt="Logo"
-              width={120}
-              height={40}
-              className="h-10 w-auto"
+              src="/Gemini_Generated_Image_lr3diwlr3diwlr3d.png"
+              alt="Sweet Spoon Logo"
+              width={50}
+              height={50}
+              className="h-12 w-12 object-contain"
             />
           </Link>
 

@@ -14,13 +14,13 @@ export default function About() {
             <h2 className="text-3xl font-bold text-center mb-8">브랜드 스토리</h2>
             <div className="flex flex-col md:flex-row items-center gap-12">
               <div className="md:w-1/2">
-                <div className="bg-pink-100 rounded-full w-64 h-64 mx-auto flex items-center justify-center">
+                <div className="w-64 h-64 mx-auto flex items-center justify-center">
                   <Image
-                    src="/icecream.png"
-                    alt="배스킨라빈스"
-                    width={200}
-                    height={200}
-                    className="w-48 h-48 object-contain"
+                    src="/Gemini_Generated_Image_lr3diwlr3diwlr3d.png"
+                    alt="Sweet Spoon"
+                    width={256}
+                    height={256}
+                    className="w-64 h-64 object-contain"
                   />
                 </div>
               </div>
@@ -46,9 +46,6 @@ export default function About() {
           <h2 className="text-3xl font-bold text-center mb-12">Our Values</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="bg-white rounded-2xl p-8 text-center shadow-lg">
-              <div className="w-20 h-20 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-4xl">🍦</span>
-              </div>
               <h3 className="text-xl font-bold mb-4">프리미엄 품질</h3>
               <p className="text-gray-600">
                 최고급 원료만을 사용하여 매일 신선하게 만드는 
@@ -56,9 +53,6 @@ export default function About() {
               </p>
             </div>
             <div className="bg-white rounded-2xl p-8 text-center shadow-lg">
-              <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-4xl">✨</span>
-              </div>
               <h3 className="text-xl font-bold mb-4">끊임없는 혁신</h3>
               <p className="text-gray-600">
                 매달 새로운 맛을 개발하여 고객들에게 
@@ -66,9 +60,6 @@ export default function About() {
               </p>
             </div>
             <div className="bg-white rounded-2xl p-8 text-center shadow-lg">
-              <div className="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-4xl">💝</span>
-              </div>
               <h3 className="text-xl font-bold mb-4">행복의 나눔</h3>
               <p className="text-gray-600">
                 아이스크림을 통해 사람들에게 

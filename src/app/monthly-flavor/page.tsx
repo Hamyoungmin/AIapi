@@ -4,12 +4,12 @@ import Footer from "@/components/Footer";
 
 export default function MonthlyFlavor() {
   const monthlyFlavors = [
-    { img: "/section04-2 1.png", name: "고디바 다크 초콜릿", desc: "프리미엄 초콜릿의 깊은 맛", month: "12월" },
-    { img: "/section04-3 1.png", name: "고디바 화이트 카라멜", desc: "달콤한 화이트 초콜릿", month: "11월" },
-    { img: "/section04-4 1.png", name: "듀 솔티 밤시카토", desc: "바삭한 캐러멜의 풍미", month: "10월" },
-    { img: "/section05-1 1.png", name: "고디바 아몬드 화이트", desc: "고소한 아몬드의 조화", month: "9월" },
-    { img: "/section05-3 1.png", name: "엄마는 외계인", desc: "블루베리와 바닐라의 조화", month: "8월" },
-    { img: "/section06-1.png", name: "블루 스카이 레몬트", desc: "상큼한 레몬 아이스크림", month: "7월" },
+    { img: "/Group 64.png", name: "고디바 다크 크런치", desc: "진한 초콜릿의 바삭함", month: "12월" },
+    { img: "/Group 65.png", name: "고디바 바닐라 카라멜", desc: "달콤한 카라멜", month: "11월" },
+    { img: "/Group 66.png", name: "딥초콜릿 블라스트", desc: "진한 초콜릿 음료", month: "10월" },
+    { img: "/Group 67.png", name: "고디바 아이스 마카롱 초콜릿", desc: "고급 마카롱", month: "9월" },
+    { img: "/icecream.png", name: "엄마는 외계인", desc: "블루베리와 바닐라의 조화", month: "8월" },
+    { img: "/Group 69.png", name: "팝핑 스타 라이즈", desc: "톡톡 튀는 팝핑캔디", month: "7월" },
   ];
 
   return (

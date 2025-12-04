@@ -4,27 +4,27 @@ import Footer from "@/components/Footer";
 
 export default function Menu() {
   const icecreams = [
-    { img: "/section04-2 1.png", name: "고디바 다크 초콜릿", price: "3,500원" },
-    { img: "/section04-3 1.png", name: "고디바 화이트 카라멜", price: "3,500원" },
-    { img: "/section04-4 1.png", name: "듀 솔티 밤시카토", price: "3,200원" },
-    { img: "/section05-1 1.png", name: "고디바 아몬드 화이트", price: "3,500원" },
-    { img: "/section05-3 1.png", name: "엄마는 외계인", price: "3,000원" },
-    { img: "/section06-1.png", name: "블루 스카이 레몬트", price: "3,000원" },
-    { img: "/section06-2.png", name: "바람과 함께 사라지다", price: "3,000원" },
+    { img: "/Group 64.png", name: "고디바 다크 크런치", price: "3,500원" },
+    { img: "/Group 65.png", name: "고디바 바닐라 카라멜", price: "3,500원" },
+    { img: "/Group 66.png", name: "딥초콜릿 블라스트", price: "3,200원" },
+    { img: "/Group 67.png", name: "고디바 아이스 마카롱 초콜릿", price: "3,500원" },
+    { img: "/icecream.png", name: "엄마는 외계인", price: "3,000원" },
+    { img: "/Group 69.png", name: "팝핑 스타 라이즈", price: "3,000원" },
+    { img: "/Group 68.png", name: "바람과 함께 사라지다", price: "3,000원" },
     { img: "/icecream.png", name: "아이스 고디바", price: "3,800원" },
   ];
 
   const cakes = [
-    { img: "/section07-2.png", name: "고디바 초콜릿 케이크", price: "32,000원" },
-    { img: "/section07-5.png", name: "볼 스노우먼", price: "28,000원" },
-    { img: "/section07-6.png", name: "행복 드럼 케이크", price: "35,000원" },
+    { img: "/section04-4 1.png", name: "고디바 초콜릿 초콜릿 케이크", price: "32,000원" },
+    { img: "/section04-2 1.png", name: "빙글 스윙트리", price: "28,000원" },
+    { img: "/section04-3 1.png", name: "팡팡 스윗 드럼", price: "35,000원" },
   ];
 
   const beverages = [
-    { img: "/section08-1.png", name: "딸기 밀크쉐이크", price: "5,500원" },
-    { img: "/section08-2.png", name: "초코 밀크쉐이크", price: "5,500원" },
-    { img: "/section08-3.png", name: "바닐라 쉐이크", price: "5,000원" },
-    { img: "/section08-4.png", name: "딸기 딜라이트 블라스트", price: "6,000원" },
+    { img: "/section07-2.png", name: "딸기 밀크쉐이크", price: "5,500원" },
+    { img: "/section05-1 1.png", name: "초코 밀크쉐이크", price: "5,500원" },
+    { img: "/section05-3 1.png", name: "딸기 연유라떼 블라스트", price: "5,000원" },
+    { img: "/section07-5.png", name: "오레오 초코 블라스트", price: "6,000원" },
   ];
 
   return (
