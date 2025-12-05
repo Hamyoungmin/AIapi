@@ -145,7 +145,7 @@ export default function EventManagement() {
                   <h4 className="font-bold text-lg mb-2">{event.title}</h4>
                   <p className="text-gray-600 text-sm mb-3">{event.description}</p>
                   <p className="text-sm text-gray-500 mb-4">
-                    📅 {event.startDate} ~ {event.endDate}
+                    {event.startDate} ~ {event.endDate}
                   </p>
                   <div className="flex gap-2">
                     <button

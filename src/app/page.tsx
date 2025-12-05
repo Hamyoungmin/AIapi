@@ -42,10 +42,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Menu Title */}
+      {/* Menu Section */}
       <section className="py-8 bg-gray-50">
         <div className="text-center">
-          <h2 className="text-3xl font-bold text-gray-800">Menu</h2>
+          {/* Menu 글씨 제거됨 */}
         </div>
       </section>
 

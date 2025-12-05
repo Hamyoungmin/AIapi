@@ -1,8 +1,73 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export default function Menu() {
+  const [activeSection, setActiveSection] = useState("icecream");
+
+  // 부드러운 스크롤 함수
+  const scrollToSection = (sectionId: string) => {
+    setActiveSection(sectionId); // 클릭 시 즉시 활성화
+    const element = document.getElementById(sectionId);
+    if (element) {
+      const headerOffset = 120; // 헤더 높이 고려
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth"
+      });
+    }
+  };
+
+  // 스크롤 위치에 따라 활성 섹션 감지
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = ["icecream", "cake", "beverage"];
+      const scrollPosition = window.scrollY + 200;
+      
+      // 페이지 맨 아래에 도달했는지 확인 (Footer 전)
+      const isAtBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 200;
+      
+      if (isAtBottom) {
+        setActiveSection("beverage");
+        return;
+      }
+
+      // 음료 섹션 시작점 체크
+      const beverageElement = document.getElementById("beverage");
+      if (beverageElement) {
+        const beverageTop = beverageElement.offsetTop - 200;
+        if (scrollPosition >= beverageTop) {
+          setActiveSection("beverage");
+          return;
+        }
+      }
+
+      // 케이크 섹션 체크
+      const cakeElement = document.getElementById("cake");
+      if (cakeElement) {
+        const cakeTop = cakeElement.offsetTop - 200;
+        if (scrollPosition >= cakeTop) {
+          setActiveSection("cake");
+          return;
+        }
+      }
+
+      // 아이스크림 섹션 (기본)
+      setActiveSection("icecream");
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    handleScroll(); // 초기 실행
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   const icecreams = [
     { img: "/Group 64.png", name: "고디바 다크 크런치", price: "3,500원" },
     { img: "/Group 65.png", name: "고디바 바닐라 카라멜", price: "3,500원" },
@@ -35,15 +100,36 @@ export default function Menu() {
       <section className="py-8 bg-gray-50 sticky top-16 z-40">
         <div className="container mx-auto px-4">
           <div className="flex justify-center space-x-4">
-            <a href="#icecream" className="bg-pink-500 text-white px-6 py-2 rounded-full font-medium hover:bg-pink-600 transition-colors">
+            <button 
+              onClick={() => scrollToSection("icecream")}
+              className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
+                activeSection === "icecream" 
+                  ? "bg-pink-500 text-white shadow-lg scale-105" 
+                  : "bg-white text-gray-700 hover:bg-pink-100 border"
+              }`}
+            >
               아이스크림
-            </a>
-            <a href="#cake" className="bg-white text-gray-700 px-6 py-2 rounded-full font-medium hover:bg-pink-100 transition-colors border">
+            </button>
+            <button 
+              onClick={() => scrollToSection("cake")}
+              className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
+                activeSection === "cake" 
+                  ? "bg-pink-500 text-white shadow-lg scale-105" 
+                  : "bg-white text-gray-700 hover:bg-pink-100 border"
+              }`}
+            >
               아이스크림 케이크
-            </a>
-            <a href="#beverage" className="bg-white text-gray-700 px-6 py-2 rounded-full font-medium hover:bg-pink-100 transition-colors border">
+            </button>
+            <button 
+              onClick={() => scrollToSection("beverage")}
+              className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
+                activeSection === "beverage" 
+                  ? "bg-pink-500 text-white shadow-lg scale-105" 
+                  : "bg-white text-gray-700 hover:bg-pink-100 border"
+              }`}
+            >
               음료
-            </a>
+            </button>
           </div>
         </div>
       </section>
@@ -51,8 +137,10 @@ export default function Menu() {
       {/* Ice Cream Section */}
       <section id="icecream" className="py-16 bg-white">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4">아이스크림</h2>
-          <p className="text-gray-600 text-center mb-12">31가지 맛의 프리미엄 아이스크림</p>
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold mb-4">아이스크림</h2>
+            <p className="text-gray-600">31가지 맛의 프리미엄 아이스크림</p>
+          </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {icecreams.map((item, index) => (
               <div key={index} className="text-center group cursor-pointer">
@@ -62,7 +150,7 @@ export default function Menu() {
                     alt={item.name}
                     width={180}
                     height={180}
-                    className="w-full h-40 object-contain"
+                    className="w-full h-44 object-contain"
                   />
                 </div>
                 <h4 className="font-bold text-sm mb-1">{item.name}</h4>
@@ -76,23 +164,25 @@ export default function Menu() {
       {/* Cake Section */}
       <section id="cake" className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4">아이스크림 케이크</h2>
-          <p className="text-gray-600 text-center mb-12">특별한 날을 위한 달콤한 선택</p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold mb-4">아이스크림 케이크</h2>
+            <p className="text-gray-600">특별한 날을 위한 달콤한 선택</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {cakes.map((item, index) => (
               <div key={index} className="text-center group cursor-pointer">
-                <div className="bg-white rounded-2xl p-8 mb-4 transform group-hover:scale-105 transition-transform shadow-md group-hover:shadow-xl">
+                <div className="bg-white rounded-2xl p-6 mb-4 transform group-hover:scale-105 transition-transform shadow-md group-hover:shadow-xl">
                   <Image
                     src={item.img}
                     alt={item.name}
-                    width={250}
-                    height={250}
-                    className="w-full h-56 object-contain"
+                    width={220}
+                    height={220}
+                    className="w-full h-52 object-contain"
                   />
                 </div>
-                <h4 className="font-bold text-lg mb-2">{item.name}</h4>
-                <p className="text-pink-500 font-bold text-xl">{item.price}</p>
-                <button className="mt-4 bg-pink-500 text-white px-6 py-2 rounded-full text-sm hover:bg-pink-600 transition-colors">
+                <h4 className="font-bold text-base mb-1">{item.name}</h4>
+                <p className="text-pink-500 font-bold text-lg">{item.price}</p>
+                <button className="mt-3 bg-pink-500 text-white px-5 py-2 rounded-full text-sm hover:bg-pink-600 transition-colors">
                   주문하기
                 </button>
               </div>
@@ -102,10 +192,12 @@ export default function Menu() {
       </section>
 
       {/* Beverage Section */}
-      <section id="beverage" className="py-16 bg-white">
+      <section id="beverage" className="pt-16 pb-64 bg-white">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4">음료</h2>
-          <p className="text-gray-600 text-center mb-12">시원하고 달콤한 쉐이크 & 블라스트</p>
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold mb-4">음료</h2>
+            <p className="text-gray-600">시원하고 달콤한 쉐이크 & 블라스트</p>
+          </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {beverages.map((item, index) => (
               <div key={index} className="text-center group cursor-pointer">
@@ -113,8 +205,8 @@ export default function Menu() {
                   <Image
                     src={item.img}
                     alt={item.name}
-                    width={150}
-                    height={200}
+                    width={180}
+                    height={220}
                     className="w-full h-48 object-contain"
                   />
                 </div>

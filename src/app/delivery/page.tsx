@@ -73,20 +73,6 @@ export default function Delivery() {
                 </div>
               </div>
 
-              <div className="text-center">
-                <p className="text-gray-600 mb-4">또는 배달 앱에서 주문하세요</p>
-                <div className="flex justify-center gap-4">
-                  <button className="bg-blue-500 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-600 transition-colors">
-                    배달의민족
-                  </button>
-                  <button className="bg-green-500 text-white px-8 py-4 rounded-xl font-bold hover:bg-green-600 transition-colors">
-                    요기요
-                  </button>
-                  <button className="bg-red-500 text-white px-8 py-4 rounded-xl font-bold hover:bg-red-600 transition-colors">
-                    쿠팡이츠
-                  </button>
-                </div>
-              </div>
             </div>
           ) : (
             <div className="max-w-2xl mx-auto">

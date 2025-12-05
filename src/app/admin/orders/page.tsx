@@ -191,7 +191,7 @@ export default function OrderManagement() {
                       {order.items.join(", ")}
                     </p>
                     {order.address && (
-                      <p className="text-sm text-orange-600 mt-1">📍 {order.address}</p>
+                      <p className="text-sm text-orange-600 mt-1">{order.address}</p>
                     )}
                   </div>
                   <div className="text-right">

@@ -34,9 +34,9 @@ export default function MenuManagement() {
   ]);
 
   const tabs = [
-    { id: "icecream", label: "아이스크림", icon: "🍦" },
-    { id: "cake", label: "케이크", icon: "🎂" },
-    { id: "beverage", label: "음료", icon: "🥤" },
+    { id: "icecream", label: "아이스크림" },
+    { id: "cake", label: "케이크" },
+    { id: "beverage", label: "음료" },
   ];
 
   const filteredItems = menuItems.filter(item => item.category === activeTab);
@@ -96,7 +96,6 @@ export default function MenuManagement() {
                   : "text-gray-500 hover:text-gray-700"
               }`}
             >
-              <span className="mr-2">{tab.icon}</span>
               {tab.label}
               <span className="ml-2 bg-gray-100 px-2 py-1 rounded-full text-xs">
                 {menuItems.filter(item => item.category === tab.id).length}
@@ -160,7 +159,7 @@ export default function MenuManagement() {
                             : "bg-gray-100 text-gray-500"
                         }`}
                       >
-                        {item.isMonthlyFlavor ? "⭐ 이달의 맛" : "일반"}
+                        {item.isMonthlyFlavor ? "이달의 맛" : "일반"}
                       </button>
                     )}
                   </td>
